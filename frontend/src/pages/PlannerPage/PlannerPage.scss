@@ -1,0 +1,13 @@
+@use "@/styles/tokens" as *;
+
+.planner-page {
+  display: grid;
+  gap: $space-4;
+  place-content: center;
+  height: 100%;
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-lg;
+  }
+}

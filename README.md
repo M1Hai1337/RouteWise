@@ -2,6 +2,11 @@
 
 Weather-aware truck routing: React (Vite) frontend + Django REST backend.
 
+## Architecture
+
+- Backend: layered clean architecture (api → services → domain, integrations as adapters). See [backend/ARCHITECTURE.md](backend/ARCHITECTURE.md).
+- Frontend: Atomic Design + BEM (enforced by stylelint). See [frontend/ARCHITECTURE.md](frontend/ARCHITECTURE.md).
+
 ## Run with Docker
 
 ### Development (hot reload)
@@ -32,6 +37,11 @@ docker compose exec backend python manage.py createsuperuser
 docker compose exec backend pytest
 docker compose logs -f backend
 docker compose down        # add -v to also delete the database volume
+
+# after adding npm packages (the container keeps its own node_modules)
+docker compose up -d --build --renew-anon-volumes frontend
+# after adding pip packages
+docker compose up -d --build backend
 ```
 
 ## Run without Docker
