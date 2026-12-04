@@ -1,0 +1,16 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { "message": "Class \"%s\" must follow BEM: block, block__element, block--modifier (kebab-case)" }
+    ],
+    "selector-max-id": 0,
+    "selector-max-type": [0, { "ignore": ["compounded", "descendant"] }],
+    "selector-max-compound-selectors": 3,
+    "scss/at-extend-no-missing-placeholder": true
+  },
+  "overrides": [
+    { "files": ["src/styles/global.scss"], "rules": { "selector-max-id": null, "selector-max-type": null } }
+  ]
+}

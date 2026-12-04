@@ -1,0 +1,64 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  gap: $space-2;
+  align-items: center;
+  justify-content: center;
+  padding: $space-2 $space-4;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-fast,
+    opacity $transition-fast;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &__spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: button-spin 0.7s linear infinite;
+  }
+
+  &--primary {
+    color: $color-bg;
+    background: $color-primary;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-strong;
+    }
+  }
+
+  &--ghost {
+    color: $color-text;
+    background: transparent;
+    border-color: $color-border;
+
+    &:hover:not(:disabled) {
+      background: $color-surface-raised;
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
