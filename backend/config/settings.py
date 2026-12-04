@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
+    "drf_spectacular",
     # local
     "apps.trips",
 ]
@@ -145,6 +146,20 @@ CORS_ALLOWED_ORIGINS = os.environ.get(
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "EXCEPTION_HANDLER": "core.exceptions.exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# OpenAPI / Swagger (drf-spectacular): /api/schema/, /api/docs/, /api/redoc/
+SPECTACULAR_SETTINGS = {
+    "TITLE": "RouteWise API",
+    "DESCRIPTION": (
+        "Weather-aware truck routing: route options, weather checkpoints, "
+        "risk levels and route recommendation."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SCHEMA_PATH_PREFIX": r"/api/",
 }
 
 # Cache for geocoding / weather responses (swap for Redis in production if needed)
