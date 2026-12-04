@@ -16,7 +16,8 @@ docker compose up --build
 ```
 
 - Frontend: http://localhost:5173 (Vite proxies `/api` to Django)
-- Backend: http://localhost:8000
+- Backend API: http://localhost:8000/api/
+- API docs (Swagger): http://localhost:8000/api/docs/ (also ReDoc at `/api/redoc/`, schema at `/api/schema/`)
 - Postgres runs in the `db` service; migrations run automatically on start.
 
 Backend secrets/API keys go in `backend/.env` (see `backend/.env.example`).

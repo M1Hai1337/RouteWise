@@ -72,7 +72,9 @@ Reference implementation: `components/atoms/Button`.
 
 ## Data & performance (map/heatmap is 40% of the grade)
 - Server state only through TanStack Query hooks in `hooks/`; components get props.
-- `services/api/*` functions return plain data; no React inside.
+- `services/api/*`: one axios function per endpoint (e.g. `planTrip(params)`), following the
+  OpenAPI contract at `/api/docs/`. They return plain data; no React inside. Components never
+  call axios directly.
 - Map: one `<Map>` instance; routes, checkpoints and heatmap are **GeoJSON sources +
   layers** (GPU-rendered), not React markers per point.
 - Forecast slider: changing the hour updates layer data/filter only. Never re-mount the
